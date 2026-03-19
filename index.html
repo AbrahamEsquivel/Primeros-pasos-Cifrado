@@ -2,229 +2,60 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <title>Codificador / Decodificador</title>
-    
-    <style>
-        /* =========================================================
-           1) Arquitectura Base y Diseño de Componentes (CSS)
-           ========================================================= */
-        
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
-            background-color: #0f111a; 
-            color: #ffffff; 
-            margin: 0; 
-            padding: 40px 20px; 
-            display: flex; 
-            justify-content: center; 
-        }
-
-        .contenedor {
-            max-width: 1200px; 
-            width: 100%; 
-        }
-
-        .grid-layout {
-            display: grid;
-            grid-template-columns: 35% 1fr; 
-            gap: 25px; 
-            align-items: start; 
-        }
-
-        .cabecera {
-            background-color: #1a1d2d; 
-            border-radius: 15px; 
-            padding: 20px; 
-            margin-bottom: 20px; 
-            display: flex; 
-            align-items: center; 
-            box-shadow: 0 4px 6px rgba(0,0,0,0.3); 
-        }
-
-        .icono-app {
-            background: linear-gradient(135deg, #4cc9f0, #7b2cbf); 
-            width: 50px; 
-            height: 50px; 
-            border-radius: 10px; 
-            display: flex; 
-            justify-content: center; 
-            align-items: center; 
-            font-size: 24px; 
-            margin-right: 20px; 
-            flex-shrink: 0; 
-        }
-
-        h1 {
-            margin: 0; 
-            font-size: 20px; 
-            color: #4cc9f0; 
-        }
-
-        p.subtitulo {
-            margin: 5px 0 0 0; 
-            color: #8b92b2; 
-            font-size: 13px; 
-        }
-
-        .panel {
-            background-color: #1a1d2d; 
-            border: 1px solid #2d325a; 
-            border-radius: 15px; 
-            padding: 25px; 
-            margin-bottom: 20px; 
-            box-shadow: 0 4px 6px rgba(0,0,0,0.2); 
-        }
-
-        label {
-            display: block; 
-            font-weight: 600; 
-            font-size: 14px; 
-            margin-bottom: 8px; 
-            color: #e2e8f0; 
-        }
-
-        input[type="text"], input[type="number"], select, textarea {
-            width: 100%; 
-            padding: 12px; 
-            background-color: #0f111a; 
-            border: 1px solid #2d325a; 
-            border-radius: 8px; 
-            color: #ffffff; 
-            font-family: monospace; 
-            font-size: 14px; 
-            box-sizing: border-box; 
-            transition: border-color 0.3s; 
-        }
-
-        input:focus, select:focus, textarea:focus {
-            outline: none; 
-            border-color: #7b2cbf; 
-        }
-        
-        textarea[readonly] {
-            background-color: #0a0c12;
-            border-color: #4cc9f0;
-            color: #4cc9f0;
-        }
-
-        .fila {
-            display: flex; 
-            flex-direction: column; 
-            gap: 15px; 
-            margin-top: 15px; 
-        }
-
-        .columna {
-            flex: 1; 
-        }
-
-        .boton-ayuda {
-            background-color: #2d325a; 
-            color: #fff; 
-            border: none; 
-            padding: 5px 10px; 
-            border-radius: 5px; 
-            font-size: 12px; 
-            cursor: pointer; 
-            margin-top: 8px; 
-            margin-right: 5px; 
-            transition: 0.2s; 
-        }
-
-        .boton-ayuda:hover {
-            background-color: #4cc9f0; 
-            color: #000; 
-        }
-
-        .caja-texto {
-            margin-bottom: 15px; 
-        }
-
-        .zona-boton {
-            display: flex;
-            justify-content: center;
-            margin: 15px 0 25px 0;
-        }
-
-        button.btn-principal {
-            width: 60%; 
-            padding: 12px; 
-            background: linear-gradient(90deg, #7b2cbf, #4cc9f0); 
-            color: white; 
-            border: none; 
-            border-radius: 8px; 
-            font-size: 15px; 
-            font-weight: bold; 
-            cursor: pointer; 
-            text-transform: uppercase; 
-            letter-spacing: 1px; 
-            transition: opacity 0.3s; 
-            box-shadow: 0 4px 15px rgba(123, 44, 191, 0.4);
-        }
-
-        button.btn-principal:hover {
-            opacity: 0.8; 
-        }
-
-        @media (max-width: 850px) {
-            .grid-layout {
-                grid-template-columns: 1fr;
-            }
-        }
-    </style>
+    <title>Codificador / Decodificador V3.0</title>
+    <link rel="stylesheet" href="styles.css">
 </head>
-
 <body>
     <div class="contenedor">
         <div class="grid-layout">
             
             <div class="columna-izquierda">
-                
                 <div class="cabecera">
                     <div class="icono-app">🔀</div>
                     <div>
-                        <h1>Codificador / Decodificador</h1>
-                        <p class="subtitulo">Módulos ASCII</p>
+                        <h1>Crypto-Suite V3</h1>
+                        <p class="subtitulo">Módulos Dinámicos y ASCII</p>
                     </div>
                 </div>
                
-                <!--
-                // =========================================================
-                // 2)
-                // =========================================================
-                -->
                 <div class="panel">
-                    <label>Mapeo del Alfabeto Base:</label>
-                    <input type="text" id="alfabeto" value=" !&quot;#$%&amp;'()*+,-./0123456789:;&lt;=&gt;?@ABCDEFGHIJKLMNÑOPQRSTUVWXYZ[\]^_`abcdefghijklmnñopqrstuvwxyz{|}~">
+                    <label>Mapeo del Alfabeto Base (Personalizable):</label>
+                    <div style="margin-bottom: 10px;">
+                        <label>Tipo de Alfabeto:</label>
+                        <select id="tipoAlfabeto" onchange="cargarAlfabeto(this.value)">
+                            <option value="personalizado">Personalizado</option>
+                            <option value="az_min">a-z minúsculas (27)</option>
+                            <option value="ascii_94">ASCII 94 caracteres</option>
+                            <option value="extendido">Extendido (128)</option>
+                        </select>
+                    </div>
+                    <input type="text" id="alfabeto" value=" !&quot;#$%&amp;'()*+,-./0123456789:;&lt;=&gt;?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\]^_`abcdefghijklmnopqrstuvwxyz{|}~">
+                    <small style="color:#8b92b2; font-size: 11px; display:block; margin-top:5px;" id="info-longitud">Longitud actual: 94 caracteres</small>
                     
                     <div>
-                        <button class="boton-ayuda" onclick="cargarAlfabeto('ascii')">Cargar ASCII</button>
-                        <button class="boton-ayuda" onclick="cargarAlfabeto('az')">Cargar A-Z</button>
+                        <button class="boton-ayuda" onclick="cargarAlfabeto('az_min')">a-z (27)</button>
+                        <button class="boton-ayuda" onclick="cargarAlfabeto('ascii_94')">ASCII (94)</button>
+                        <button class="boton-ayuda" onclick="cargarAlfabeto('extendido')">Extendido (128)</button>
                     </div>
 
                     <div class="fila">
                         <div class="columna">
                             <label>Algoritmo a utilizar:</label>
-                            <select id="metodo" onchange="toggleDesplazamiento()">
-                                <option value="cesar">César (Desplazamiento)</option>
-                                <option value="atbash">Atbash (Espejo)</option>
+                            <select id="metodo" onchange="actualizarInterfaz()">
+                                <option value="cesar_custom">César (Alfabeto Custom)</option>
+                                <option value="cesar_ascii">César (ASCII 256 Bytes)</option>
+                                <option value="atbash">Atbash (Espejo Custom)</option>
                             </select>
                         </div>
                         
                         <div class="columna" id="div-desp">
-                            <label>Desplazamiento (César):</label>
+                            <label>Desplazamiento (N):</label>
                             <input type="number" id="desplazamiento" value="3">
                         </div>
                     </div>
                 </div>
             </div> 
             
-            <!--
-                // =========================================================
-                // 3)
-                // =========================================================
-            -->
-
             <div class="columna-derecha">
                 <div class="panel">
                     
@@ -234,21 +65,22 @@
                     </div>
 
                     <div class="zona-boton">
-                        <button class="btn-principal" onclick="procesar('cifrar')">⬇️ Transformar a Cifrado ⬇️</button>
+                        <button class="btn-principal" onclick="ejecutar('cifrar')">⬇️ Transformar a Cifrado ⬇️</button>
                     </div>
 
                     <div class="caja-texto">
-                        <label>2. Texto Cifrado:</label>
-                        <textarea id="textoCifrado" rows="3" placeholder="Aquí aparecerá la versión oculta de tu mensaje..."></textarea>
+                        <label>2. Texto Cifrado (Entrada para descifrar):</label>
+                        <textarea id="textoCifrado" rows="3" placeholder="Pega aquí el texto que quieres descifrar o atacar..."></textarea>
                     </div>
 
-                    <div class="zona-boton">
-                        <button class="btn-principal" onclick="procesar('descifrar')" style="background: linear-gradient(90deg, #3b82f6, #4cc9f0);">⬇️ Revelar Mensaje ⬇️</button>
+                    <div class="zona-boton" style="display: flex; gap: 10px;">
+                        <button class="btn-principal" onclick="ejecutar('descifrar')" style="background: linear-gradient(90deg, #3b82f6, #4cc9f0);">🔓 Descifrar (Con N)</button>
+                        <button class="btn-principal" onclick="ejecutar('fuerza_bruta')" style="background: linear-gradient(90deg, #ef4444, #f97316);" id="btn-bruta">💥 Ataque F. Bruta</button>
                     </div>
 
                     <div class="caja-texto">
                         <label>3. Mensaje Decodificado (Resultado):</label>
-                        <textarea id="textoRecuperado" rows="3" readonly placeholder="¡La magia aparecerá aquí!"></textarea>
+                        <textarea id="textoRecuperado" rows="6" readonly placeholder="¡La magia aparecerá aquí!"></textarea>
                     </div>
 
                 </div>
@@ -256,78 +88,6 @@
         </div> 
     </div>
 
-    <script>
-        // =========================================================
-        // 4)
-        // =========================================================
-        function cargarAlfabeto(tipo) {
-            if(tipo === 'az') {
-                document.getElementById('alfabeto').value = "ABCDEFGHIJKLMNÑOPQRSTUVWXYZ";
-            } else {
-                document.getElementById('alfabeto').value = " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~";
-            }
-        }
-
-        // =========================================================
-        // 5)
-        // =========================================================
-        function toggleDesplazamiento() {
-            const metodo = document.getElementById('metodo').value;
-            document.getElementById('div-desp').style.visibility = (metodo === 'atbash') ? 'hidden' : 'visible';
-        }
-
-        // =========================================================
-        // 6)
-        // =========================================================
-        function procesar(accion) {
-            const alfabeto = document.getElementById('alfabeto').value;
-            const metodo = document.getElementById('metodo').value;
-            const n = alfabeto.length;
-
-            if (n === 0) { alert("Error: El alfabeto no puede estar vacío."); return; }
-
-            let shift = parseInt(document.getElementById('desplazamiento').value) || 0;
-            let textoOrigen = "";
-
-            if (accion === 'cifrar') {
-                textoOrigen = document.getElementById('textoNormal').value.toUpperCase();
-            } else {
-                textoOrigen = document.getElementById('textoCifrado').value.toUpperCase();
-                
-                if (metodo === 'cesar') {
-                    shift = -shift;
-                }
-            }
-
-            let resultado = "";
-
-            for (let i = 0; i < textoOrigen.length; i++) {
-                const char = textoOrigen[i];
-                const index = alfabeto.indexOf(char);
-
-                if (index === -1) {
-                    resultado += char; 
-                } else {
-                    let nuevoIndex;
-
-                    if (metodo === 'cesar') {
-                        nuevoIndex = (index + shift) % n;
-                        if (nuevoIndex < 0) nuevoIndex += n;
-                    } else {
-                        nuevoIndex = (n - 1) - index;
-                    }
-                    
-                    resultado += alfabeto.charAt(nuevoIndex);
-                }
-            }
-
-            if (accion === 'cifrar') {
-                document.getElementById('textoCifrado').value = resultado;
-                document.getElementById('textoRecuperado').value = "";
-            } else {
-                document.getElementById('textoRecuperado').value = resultado;
-            }
-        }
-    </script>
+    <script src="script.js"></script>
 </body>
 </html>
